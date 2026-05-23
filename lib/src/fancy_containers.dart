@@ -1,7 +1,7 @@
 import 'package:fancy_containers/src/utils/fancy_containers_typedef.dart';
 import 'package:flutter/material.dart';
 
-class FancyContainer extends StatefulWidget {
+class FancyContainer extends StatelessWidget {
   const FancyContainer({
     Key? key,
     this.height = 120.0,
@@ -31,61 +31,66 @@ class FancyContainer extends StatefulWidget {
   final TextStyle? titleStyle;
   final TextStyle? subtitleStyle;
 
-  @override
-  _FancyContainerState createState() => _FancyContainerState();
-}
+  static const Color defaultColor1 = Color(0xFFCB1841);
+  static const Color defaultColor2 = Color(0xFF2604DE);
+  static const List<BoxShadow> _defaultBoxShadow = [
+    BoxShadow(
+      color: Colors.grey,
+      blurRadius: 12,
+      offset: Offset(0, 6),
+    ),
+  ];
+  static const EdgeInsetsGeometry edgeInsets = EdgeInsets.all(5.0);
+  static const BorderRadiusGeometry? borderRadius =
+      BorderRadius.all(Radius.circular(20.0));
 
-class _FancyContainerState extends State<FancyContainer> {
+  static const TextStyle _defaultTitleStyle = TextStyle(
+    fontSize: 20.0,
+    fontWeight: FontWeight.bold,
+  );
+
+  static const TextStyle _subtitleStyle = TextStyle(
+    fontSize: 15.0,
+  );
+
   @override
   Widget build(BuildContext context) {
+    final double containerWidth =
+        width ?? MediaQuery.sizeOf(context).width * 0.90;
+
     return GestureDetector(
-      onTap: widget.onTap ?? () {},
+      onTap: onTap ?? () {},
       child: Container(
-        width: widget.width ?? MediaQuery.of(context).size.width * 0.90,
-        height: widget.height,
+        width: containerWidth,
+        height: height,
         decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(20.0)),
-          gradient: LinearGradient(colors: [
-            widget.color1 ?? const Color(0xFFCB1841),
-            widget.color2 ?? const Color(0xFF2604DE)
-          ], begin: Alignment.topLeft, end: Alignment.bottomRight),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.grey,
-              blurRadius: 12,
-              offset: Offset(0, 6),
-            ),
-          ],
-        ),
+            borderRadius: borderRadius,
+            gradient: LinearGradient(
+                colors: [color1 ?? defaultColor1, color2 ?? defaultColor2],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight),
+            boxShadow: _defaultBoxShadow),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Padding(
-              padding: const EdgeInsets.all(5.0),
+              padding: edgeInsets,
               child: Text(
-                widget.title,
-                style: widget.titleStyle ??
-                    TextStyle(
-                      color: widget.textColor,
-                      fontSize: 20.0,
-                      fontWeight: FontWeight.bold,
-                    ),
+                title,
+                style:
+                    titleStyle ?? _defaultTitleStyle.copyWith(color: textColor),
               ),
             ),
-            widget.subtitle != null
-                ? Padding(
-                    padding: const EdgeInsets.all(5.0),
-                    child: Text(
-                      widget.subtitle ?? "",
-                      style: widget.subtitleStyle ??
-                          TextStyle(
-                            color: widget.subtitleColor,
-                            fontSize: 15.0,
-                          ),
-                    ),
-                  )
-                : Container(),
+            if (subtitle != null)
+              Padding(
+                padding: edgeInsets,
+                child: Text(
+                  subtitle ?? "",
+                  style: subtitleStyle ??
+                      _subtitleStyle.copyWith(color: subtitleColor),
+                ),
+              )
           ],
         ),
       ),
